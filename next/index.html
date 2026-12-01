@@ -23,6 +23,13 @@ function howto(){
  var rt=document.getElementById("root");var ex=document.getElementById("howto-tab");
  if(ex){if(rt&&ex.parentNode!==rt)rt.appendChild(ex);return;}
  if(!document.body)return;
+ var oldp=document.getElementById("howto-panel");
+ if(oldp){var ovx=document.getElementById("howto-ov");
+  var tb=document.createElement("button");tb.id="howto-tab";tb.type="button";
+  var i2=document.createElement("span");i2.className="ht-ic";i2.textContent="\uD83D\uDCA1";var l2=document.createElement("span");l2.textContent="\u0625\u0632\u0627\u064a \u0646\u0628\u062f\u0623\u061f";tb.appendChild(i2);tb.appendChild(l2);
+  tb.setAttribute("aria-label","\u0625\u0632\u0627\u064a \u0646\u0628\u062f\u0623");
+  tb.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();var o=!oldp.classList.contains("open");oldp.classList.toggle("open",o);if(ovx)ovx.classList.toggle("open",o);});
+  (rt||document.body).appendChild(tb);return;}
  var tab=document.createElement("button");
  tab.id="howto-tab";tab.type="button";var ic=document.createElement("span");ic.className="ht-ic";ic.textContent="\uD83D\uDCA1";var lb=document.createElement("span");lb.textContent="\u0625\u0632\u0627\u064a \u0646\u0628\u062f\u0623\u061f";tab.appendChild(ic);tab.appendChild(lb);
  tab.setAttribute("aria-label","\u0625\u0632\u0627\u064a \u0646\u0628\u062f\u0623");
