@@ -11,7 +11,7 @@ function order(){
  var D="\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669";
  rows.forEach(function(r,i){
   var j=IA[i];if(!j)return;
-  r.style.order=String(31-j);
+  r.style.order=String(j);
   var h=r.querySelector("h3");
   if(h&&h.firstChild&&h.firstChild.nodeType===3&&ORD[j]){var w="\u0627\u0644\u062c\u0632\u0621 "+ORD[j];if(h.firstChild.nodeValue!==w)h.firstChild.nodeValue=w;}
   var nm=r.querySelector(".jz-num");
