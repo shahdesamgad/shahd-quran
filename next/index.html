@@ -164,7 +164,7 @@ function fix(){
  order();howto();stars();
  var m=(location.hash||"").match(/surah\/(\d+)/);
  if(m&&HAVE.indexOf(+m[1])>=0){var N=m[1];var key="lp"+N;
-  if(!window[key]){window[key]=1;var sc=document.createElement("script");sc.src="./pics/p"+N+".js";sc.onload=function(){window[key]=2;var h=location.hash;location.hash="#/";setTimeout(function(){location.hash=h;},80);};sc.onerror=function(){window[key]=3;};document.head.appendChild(sc);}
+  if(!window[key]){window[key]=1;var sc=document.createElement("script");sc.src="./pics/p"+N+".js";sc.onload=function(){window[key]=2;var h=location.hash;var e0=document.getElementById("starcard");if(e0)e0.parentNode.removeChild(e0);location.hash="#/";setTimeout(function(){location.hash=h;},80);};sc.onerror=function(){window[key]=3;};document.head.appendChild(sc);}
   if(window[key]===2){document.querySelectorAll("article.v-card").forEach(function(c){var a=(c.id||"").replace(/^a/,"");var u=window.__PICS&&window.__PICS[N+":"+a];var im=c.querySelector("img.sur-pic");if(u&&im&&im.getAttribute("src")!==u)im.src=u;});}
  }
  document.querySelectorAll("img:not([data-lz])").forEach(function(im){im.setAttribute("data-lz","1");if(!im.closest(".hero")&&im.getBoundingClientRect().top>innerHeight)im.loading="lazy";im.decoding="async";});
