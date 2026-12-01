@@ -11,8 +11,8 @@ function order(){
  var D="٠١٢٣٤٥٦٧٨٩";
  rows.forEach(function(r,i){
   var j=IA[i];if(!j)return;
-  var seq=31-j;
-  r.style.order=String(seq);
+  var seq=j;
+  r.style.order=String(31-j);
   var h=r.querySelector("h3");
   if(h&&h.firstChild&&h.firstChild.nodeType===3&&ORD[seq]){var w="الجزء "+ORD[seq];if(h.firstChild.nodeValue!==w)h.firstChild.nodeValue=w;}
   var nm=r.querySelector(".jz-num");
