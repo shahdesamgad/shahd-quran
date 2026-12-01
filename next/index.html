@@ -5,17 +5,18 @@ st.textContent=".jz-row{cursor:pointer;-webkit-tap-highlight-color:transparent}.
 document.head.appendChild(st);
 
 var IA=[30,29,28,27,26,25,24,23,22,21,20,19,18,17,16,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15];
-var ORD={16:"\u0627\u0644\u0633\u0627\u062f\u0633 \u0639\u0634\u0631",17:"\u0627\u0644\u0633\u0627\u0628\u0639 \u0639\u0634\u0631",18:"\u0627\u0644\u062b\u0627\u0645\u0646 \u0639\u0634\u0631",19:"\u0627\u0644\u062a\u0627\u0633\u0639 \u0639\u0634\u0631",20:"\u0627\u0644\u0639\u0634\u0631\u0648\u0646",21:"\u0627\u0644\u062d\u0627\u062f\u064a \u0648\u0627\u0644\u0639\u0634\u0631\u0648\u0646",22:"\u0627\u0644\u062b\u0627\u0646\u064a \u0648\u0627\u0644\u0639\u0634\u0631\u0648\u0646",23:"\u0627\u0644\u062b\u0627\u0644\u062b \u0648\u0627\u0644\u0639\u0634\u0631\u0648\u0646",24:"\u0627\u0644\u0631\u0627\u0628\u0639 \u0648\u0627\u0644\u0639\u0634\u0631\u0648\u0646",25:"\u0627\u0644\u062e\u0627\u0645\u0633 \u0648\u0627\u0644\u0639\u0634\u0631\u0648\u0646",26:"\u0627\u0644\u0633\u0627\u062f\u0633 \u0648\u0627\u0644\u0639\u0634\u0631\u0648\u0646",27:"\u0627\u0644\u0633\u0627\u0628\u0639 \u0648\u0627\u0644\u0639\u0634\u0631\u0648\u0646",28:"\u0627\u0644\u062b\u0627\u0645\u0646 \u0648\u0627\u0644\u0639\u0634\u0631\u0648\u0646",29:"\u0627\u0644\u062a\u0627\u0633\u0639 \u0648\u0627\u0644\u0639\u0634\u0631\u0648\u0646",30:"\u0627\u0644\u062b\u0644\u0627\u062b\u0648\u0646"};
+var ORD={1:"الأول",2:"الثاني",3:"الثالث",4:"الرابع",5:"الخامس",6:"السادس",7:"السابع",8:"الثامن",9:"التاسع",10:"العاشر",11:"الحادي عشر",12:"الثاني عشر",13:"الثالث عشر",14:"الرابع عشر",15:"الخامس عشر",16:"السادس عشر",17:"السابع عشر",18:"الثامن عشر",19:"التاسع عشر",20:"العشرون",21:"الحادي والعشرون",22:"الثاني والعشرون",23:"الثالث والعشرون",24:"الرابع والعشرون",25:"الخامس والعشرون",26:"السادس والعشرون",27:"السابع والعشرون",28:"الثامن والعشرون",29:"التاسع والعشرون",30:"الثلاثون"};
 function order(){
  var rows=document.querySelectorAll(".jz-row");if(!rows.length)return;
- var D="\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669";
+ var D="٠١٢٣٤٥٦٧٨٩";
  rows.forEach(function(r,i){
   var j=IA[i];if(!j)return;
-  r.style.order=String(j);
+  var seq=31-j;
+  r.style.order=String(seq);
   var h=r.querySelector("h3");
-  if(h&&h.firstChild&&h.firstChild.nodeType===3&&ORD[j]){var w="\u0627\u0644\u062c\u0632\u0621 "+ORD[j];if(h.firstChild.nodeValue!==w)h.firstChild.nodeValue=w;}
+  if(h&&h.firstChild&&h.firstChild.nodeType===3&&ORD[seq]){var w="الجزء "+ORD[seq];if(h.firstChild.nodeValue!==w)h.firstChild.nodeValue=w;}
   var nm=r.querySelector(".jz-num");
-  if(nm&&nm.firstChild&&nm.firstChild.nodeType===3&&j>=27){var d=String(j).split("").map(function(c){return D[+c]}).join("");if(nm.firstChild.nodeValue!==d)nm.firstChild.nodeValue=d;nm.classList.remove("is-word");}
+  if(nm&&nm.firstChild&&nm.firstChild.nodeType===3){var d=String(seq).split("").map(function(c){return D[+c]}).join("");if(nm.firstChild.nodeValue!==d)nm.firstChild.nodeValue=d;nm.classList.remove("is-word");}
  });
 }
 function setChev(r){var c=r.querySelector(".jz-chev");if(c)c.textContent=r.getAttribute("data-open")==="1"?"\u25B2":"\u25BC";}
@@ -33,7 +34,8 @@ function fix(){
   var t=c.querySelector(".file-strong");if(t&&t.textContent.trim().indexOf("\u0644\u0644\u0645\u0639\u0644\u0645\u0629")===0)c.style.display="none";
  });
 }
-new MutationObserver(fix).observe(document.documentElement,{childList:true,subtree:true});
+new MutationObserver(fix).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
 fix();
+setInterval(function(){order();},600);
 })();
 </script></head><body><div id="root"></div></body></html>
