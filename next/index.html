@@ -20,7 +20,8 @@ function order(){
  });
 }
 function howto(){
- if(document.getElementById("howto-tab"))return;
+ var rt=document.getElementById("root");var ex=document.getElementById("howto-tab");
+ if(ex){if(rt&&ex.parentNode!==rt)rt.appendChild(ex);return;}
  if(!document.body)return;
  var tab=document.createElement("button");
  tab.id="howto-tab";tab.type="button";var ic=document.createElement("span");ic.className="ht-ic";ic.textContent="\uD83D\uDCA1";var lb=document.createElement("span");lb.textContent="\u0625\u0632\u0627\u064a \u0646\u0628\u062f\u0623\u061f";tab.appendChild(ic);tab.appendChild(lb);
@@ -44,7 +45,7 @@ function howto(){
   li.appendChild(b);li.appendChild(sp);ol.appendChild(li);
  });
  p.appendChild(t);p.appendChild(cl);p.appendChild(ol);
- document.body.appendChild(tab);document.body.appendChild(ov);document.body.appendChild(p);
+ (rt||document.body).appendChild(tab);document.body.appendChild(ov);document.body.appendChild(p);
  function open(o){p.classList.toggle("open",o);ov.classList.toggle("open",o);}
  tab.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();open(!p.classList.contains("open"));});
  ov.addEventListener("click",function(){open(false);});
