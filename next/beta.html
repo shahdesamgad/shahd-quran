@@ -144,9 +144,9 @@ function mkPdf(btn,node){
   var blob=pdf.output("blob");
   try{var file=new File([blob],"shahada.pdf",{type:"application/pdf"});
    if(navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],title:"\u0634\u0647\u0627\u062f\u0629 \u062a\u0642\u062f\u064a\u0631"}).catch(function(){});bail();return;}}catch(e){}
-  var u=URL.createObjectURL(blob);var w2=window.open(u,"_blank");
-  if(!w2){var a=document.createElement("a");a.href=u;a.download="shahada.pdf";document.body.appendChild(a);a.click();a.remove();}
-  setTimeout(function(){URL.revokeObjectURL(u)},60000);bail();
+  var u=URL.createObjectURL(blob);var w2=null;try{w2=window.open(u,"_blank")}catch(e){}
+  if(!w2){var a=document.createElement("a");a.className="shc-btn";a.style.textDecoration="none";a.style.display="inline-flex";a.style.alignItems="center";a.textContent="\u0627\u0636\u063a\u0637\u064a \u0647\u0646\u0627 \u0644\u0641\u062a\u062d \u0627\u0644\u0640PDF \uD83D\uDCC4";a.href=u;a.target="_blank";a.download="shahada.pdf";btn.parentNode.insertBefore(a,btn.nextSibling);}
+  setTimeout(function(){URL.revokeObjectURL(u)},120000);bail();
  }).catch(function(){bail();});
 }
 function showCert(){
@@ -257,7 +257,7 @@ function full(){
  var sec=h;while(sec.parentNode&&sec.parentNode.querySelectorAll("h2.file-group-heading").length===1)sec=sec.parentNode;
  if(!sec.parentNode||sec.parentNode===document.body)return;
  var d=document.createElement("details");d.id="fullsurah";
- var sm=document.createElement("summary");sm.textContent="\u0627\u0644\u0633\u0648\u0631\u0629 \u0643\u0627\u0645\u0644\u0629";var hi=document.createElement("span");hi.className="fs-hint";hi.textContent="\u0636\u063a\u0637 \u0647\u0646\u0627 \uD83D\uDC46";sm.appendChild(hi);d.appendChild(sm);
+ var sm=document.createElement("summary");sm.textContent="\u0627\u0644\u0633\u0648\u0631\u0629 \u0643\u0627\u0645\u0644\u0629";var hi=document.createElement("span");hi.className="fs-hint";hi.textContent="\u0627\u0636\u063a\u0637 \u0647\u0646\u0627 \uD83D\uDC46";sm.appendChild(hi);d.appendChild(sm);
  var box=document.createElement("div");box.className="fs-text";box.setAttribute("dir","rtl");
  var ff="";
  for(var i=0;i<cards.length;i++){var a=cards[i].querySelector(".v-ayah");if(!a)continue;if(!ff)ff=getComputedStyle(a).fontFamily;
