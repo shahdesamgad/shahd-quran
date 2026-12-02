@@ -98,7 +98,7 @@ function clap2(a,k){
 function sumInfo(){
  var sid=surahMeta().id;var db=rdb();var got=db[sid]||{};
  var cards=document.querySelectorAll("article.v-card");var done=0,sum=0;
- [].forEach.call(cards,function(c){var n=(c.id||"").replace(/^a/,"");var v=+got[n]||0;if(v>=1)done++;sum+=v;});
+ [].forEach.call(cards,function(c){var n=(c.id||"").replace(/^a/,"");var v=+got[n]||0;if(v>3)v=3;if(v>=1)done++;sum+=v;});
  return {total:cards.length,done:done,sum:sum};
 }
 function starUpdate(){
@@ -113,6 +113,7 @@ function starUpdate(){
 }
 function starCard(){
  if(document.getElementById("starcard"))return;
+ if(!(location.hash||"").match(/surah\/\d+/))return;
  var main=document.querySelector("main.file-card");if(!main)return;
  var anchor=main.querySelector("section.file-group");if(!anchor||!anchor.parentNode)return;
  var d=document.createElement("div");d.id="starcard";d.setAttribute("role","button");d.setAttribute("tabindex","0");
@@ -183,7 +184,7 @@ function showCert(){
 }
 function stars(){
  var cards=document.querySelectorAll("article.v-card");
- if(!cards.length)return;
+ if(!cards.length){var oc=document.getElementById("starcard");if(oc)oc.remove();return;}
  starCard();
  var sid=surahMeta().id;
  var db=rdb();if(!db[sid])db[sid]={};
@@ -195,7 +196,7 @@ function stars(){
   var r=el2("div","rate");r.setAttribute("role","group");r.setAttribute("aria-label","\u062a\u0642\u064a\u064a\u0645 \u0627\u0644\u0645\u0639\u0644\u0645\u0629");
   var lb=el2("span","rate-l","\u062a\u0642\u064a\u064a\u0645 \u0627\u0644\u0645\u0639\u0644\u0645\u0629");r.appendChild(lb);
   var bs=[];
-  function paint(){var v=+got[n]||0;bs.forEach(function(b,i){b.setAttribute("data-on",i<v?"1":"0");b.textContent=i<v?"\u2605":"\u2606";});}
+  function paint(){var v=Math.min(3,+got[n]||0);bs.forEach(function(b,i){b.setAttribute("data-on",i<v?"1":"0");b.textContent=i<v?"\u2605":"\u2606";});}
   for(var i=1;i<=3;i++){(function(i){var b=el2("button","rate-s","\u2606");b.type="button";b.setAttribute("aria-label","\u0646\u062c\u0648\u0645 "+i);
    b.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();ac();var d=rdb();if(!d[sid])d[sid]={};got=d[sid];got[n]=i;shSave(SK2,d);paint();starUpdate();
     bs.forEach(function(x,j){if(j<i){x.classList.remove("pop");void x.offsetWidth;x.style.animationDelay=(j*60)+"ms";x.classList.add("pop");}});clap(i);});
