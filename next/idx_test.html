@@ -345,7 +345,7 @@ if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded"
   if(document.getElementById('shq-cert-btn'))return;
   var b=document.createElement('button');
   b.id='shq-cert-btn'; b.type='button';
-  b.textContent='🎓 شهادتي';
+  b.textContent='★ شهادتي';
   b.style.cssText='position:fixed;bottom:16px;left:14px;z-index:9000;min-height:48px;padding:10px 18px;border:3px solid #fff;border-radius:99px;background:linear-gradient(180deg,#ff9fca,#ec1f8c);color:#fff;font:inherit;font-weight:900;font-size:16px;cursor:pointer;box-shadow:0 4px 0 #d0186f,0 8px 18px rgba(236,31,140,.35)';
   b.addEventListener('click',openCert);
   document.body.appendChild(b);
@@ -356,7 +356,7 @@ if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded"
   var wrap=document.createElement('div'); wrap.id='shcert';
   var box=document.createElement('div'); box.className='shc-box';
   var frame=document.createElement('div'); frame.className='shc-frame';
-  var star=document.createElement('div'); star.className='shc-star'; star.textContent='🌟';
+  var star=document.createElement('div'); star.className='shc-star'; star.textContent='★';
   var t=document.createElement('div'); t.className='shc-t'; t.textContent='شهادة إتمام';
   var sub=document.createElement('div'); sub.className='shc-sub'; sub.textContent=nm;
   var inp=document.createElement('input'); inp.className='shc-name'; inp.type='text'; inp.placeholder='اكتبي اسمك هنا'; inp.maxLength=40;
