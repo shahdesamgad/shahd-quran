@@ -304,7 +304,7 @@ function boot(){fix();setInterval(function(){fix();},800);}
 if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",boot);}else{boot();}
 })();
 
-</script></head><body><div id="root"><div style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff0f5;font-family:sans-serif;color:#b03a6b"><div style="font-size:28px;font-weight:700">منصة المعلمة شهد عصام جاد</div><div style="margin-top:12px;font-size:18px">جاري التحميل…</div></div></div><div id="tz-attr" dir="rtl" style="position:fixed;left:0;right:0;bottom:0;z-index:5;background:rgba(255,255,255,.85);text-align:center;font-size:11px;color:#7a5f7a;padding:3px 10px">النص القرآني: quran-simple من مشروع <a href="https://tanzil.net" style="color:#a3125f">Tanzil (tanzil.net)</a> برخصة CC BY 3.0 — <a href="./QURAN-TEXT-LICENSE.txt" style="color:#a3125f">إشعار حقوق النسخ</a></div><style id="shq-route-fix">html:not(.shq-surah) #fullsurah{display:none!important}</style>
+</script><script src="./mm/data.js?v=2"></script></head><body><div id="root"><div style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff0f5;font-family:sans-serif;color:#b03a6b"><div style="font-size:28px;font-weight:700">منصة المعلمة شهد عصام جاد</div><div style="margin-top:12px;font-size:18px">جاري التحميل…</div></div></div><div id="tz-attr" dir="rtl" style="position:fixed;left:0;right:0;bottom:0;z-index:5;background:rgba(255,255,255,.85);text-align:center;font-size:11px;color:#7a5f7a;padding:3px 10px">النص القرآني: quran-simple من مشروع <a href="https://tanzil.net" style="color:#a3125f">Tanzil (tanzil.net)</a> برخصة CC BY 3.0 — <a href="./QURAN-TEXT-LICENSE.txt" style="color:#a3125f">إشعار حقوق النسخ</a></div><style id="shq-route-fix">html:not(.shq-surah) #fullsurah{display:none!important}</style>
 <script>(function(){
  function isSurah(){return /#\/surah\/\d+/.test(location.hash||"");}
  function apply(){document.documentElement.classList.toggle("shq-surah",isSurah());}
@@ -337,4 +337,98 @@ if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded"
  setInterval(apply,800);
  if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",apply);}else{apply();}
 })();</script>
-</body></html>
+<style id="shq-mme-css">
+#shq-mme{margin:18px auto 12px;max-width:760px;width:calc(100% - 16px);background:linear-gradient(135deg,#fff0f7,#ffe0ee);border:3px solid #ff9ec4;border-radius:22px;padding:14px;box-shadow:0 6px 0 #ffd0e4;direction:rtl}
+#shq-mme h3{margin:0 0 6px;font-size:20px;font-weight:900;color:#a3125f}
+#shq-mme .mme-sub{font-size:13px;font-weight:700;color:#b06a8c;margin-bottom:10px;line-height:1.6}
+#shq-mme .mme-bar{height:12px;background:#fff;border:2px solid #ffd9e8;border-radius:10px;overflow:hidden;margin:2px 0 6px}
+#shq-mme .mme-bar i{display:block;height:100%;background:linear-gradient(90deg,#ff9ec4,#ec1f8c);width:0;transition:width .3s}
+#shq-mme .mme-cnt{font-size:13px;font-weight:800;color:#a3125f;text-align:center;margin-bottom:8px}
+#shq-mme .mme-open{width:100%;min-height:52px;border:0;border-radius:16px;background:linear-gradient(180deg,#ff7aa8,#e0457f);color:#fff;font:inherit;font-size:18px;font-weight:800;cursor:pointer;box-shadow:0 4px 0 #b02d63}
+#shq-mme .mme-body{display:none;margin-top:12px}
+#shq-mme[data-open="1"] .mme-body{display:block}
+#shq-mme .mme-st{background:#fff;border:2px solid #ffd9e8;border-radius:16px;margin:8px 0;overflow:hidden}
+#shq-mme .mme-h{display:flex;align-items:center;gap:8px;width:100%;border:0;background:transparent;padding:11px 12px;font:inherit;text-align:right;cursor:pointer}
+#shq-mme .mme-n{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:#ec1f8c;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px}
+#shq-mme .mme-t{flex:1 1 auto;min-width:0}
+#shq-mme .mme-t b{display:block;font-size:17px;font-weight:800;color:#a3125f}
+#shq-mme .mme-t small{display:block;font-size:12px;font-weight:700;color:#b06a8c}
+#shq-mme .mme-ic{flex:0 0 auto;font-size:22px}
+#shq-mme .mme-p{display:none;padding:0 12px 12px}
+#shq-mme .mme-st[data-open="1"] .mme-p{display:block}
+#shq-mme .mme-a{background:#fff0f7;border:2px solid #ffc2dc;border-radius:14px;padding:8px 10px;margin:8px 0}
+#shq-mme .mme-a .ay{font-size:20px;line-height:2;color:#1f1b16;text-align:center;font-family:Amiri,"Traditional Arabic",serif}
+#shq-mme .mme-a .lb{font-size:12px;font-weight:800;color:#a3125f;margin:6px 0 2px}
+#shq-mme .mme-a .tx{font-size:15px;line-height:1.9;color:#5a1a6b}
+#shq-mme .mme-done{display:none;background:linear-gradient(90deg,#ffd54a,#ff9ec4);color:#5a1a3b;border-radius:14px;padding:10px;text-align:center;font-weight:800;margin-top:10px;font-size:15px}
+#shq-mme[data-full="1"] .mme-done{display:block}
+</style><script id="shq-mme-js">(function(){
+ function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+ function surahNo(){var m=(location.hash||"").match(/#\/surah\/(\d+)/);return m?+m[1]:0;}
+ function load(k,d){try{var v=JSON.parse(localStorage.getItem(k)||"null");return v||d}catch(e){return d}}
+ function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+ function build(n,d,opened){
+  var w=el("div");w.id="shq-mme";w.setAttribute("data-n",n);
+  w.appendChild(el("h3",null,"\uD83D\uDDFA\uFE0F \u062E\u0631\u064A\u0637\u0629 \u0633\u0648\u0631\u0629 "+d.name));
+  w.appendChild(el("div","mme-sub","\u0627\u0641\u062A\u062D\u064A \u0627\u0644\u062E\u0631\u064A\u0637\u0629 \u062A\u062D\u062A \u0627\u0644\u0622\u064A\u0627\u062A\u060C \u0648\u0627\u0636\u063A\u0637\u064A \u0639\u0644\u0649 \u0643\u0644 \u0645\u062D\u0637\u0629 \u062A\u0634\u0648\u0641\u064A \u0627\u0644\u0622\u064A\u0627\u062A \u0648\u0645\u0639\u0646\u0627\u0647\u0627."));
+  var bar=el("div","mme-bar");var fill=el("i");bar.appendChild(fill);w.appendChild(bar);
+  var cnt=el("div","mme-cnt","");w.appendChild(cnt);
+  var btn=el("button","mme-open","\u0627\u0641\u062A\u062D\u064A \u0627\u0644\u062E\u0631\u064A\u0637\u0629 \u25BE");btn.type="button";w.appendChild(btn);
+  var body=el("div","mme-body");
+  var stations=d.stations||[];
+  stations.forEach(function(st,ix){
+   var box=el("div","mme-st");box.setAttribute("data-i",st.i);
+   if(opened[st.i])box.setAttribute("data-open","1");
+   var h=el("button","mme-h");h.type="button";
+   h.appendChild(el("span","mme-n",String(st.i)));
+   h.appendChild(el("span","mme-ic",st.icon||"\u2728"));
+   var t=el("span","mme-t");t.appendChild(el("b",null,st.title));t.appendChild(el("small",null,st.hint));h.appendChild(t);
+   box.appendChild(h);
+   var p=el("div","mme-p");
+   (st.parts||[]).forEach(function(pt){
+    var a=el("div","mme-a");
+    a.appendChild(el("div","lb","\u0622\u064A\u0629 "+toAr(pt.n)));
+    a.appendChild(el("div","ay",pt.ayah));
+    a.appendChild(el("div","lb","\u0627\u0644\u0645\u0639\u0646\u0649"));
+    a.appendChild(el("div","tx",pt.tafsir));
+    p.appendChild(a);
+   });
+   box.appendChild(p);body.appendChild(box);
+   h.addEventListener("click",function(){
+    var o=box.getAttribute("data-open")==="1";
+    if(o){box.removeAttribute("data-open");}
+    else{box.setAttribute("data-open","1");var st2=load("shq_mme_"+n,{});st2[st.i]=1;save("shq_mme_"+n,st2);paint();}
+   });
+  });
+  var done=el("div","mme-done","\uD83C\uDF89 \u0628\u0631\u0627\u0641\u0648! \u062E\u0644\u0651\u0635\u062A\u064A \u062E\u0631\u064A\u0637\u0629 \u0633\u0648\u0631\u0629 "+d.name);
+  body.appendChild(done);w.appendChild(body);
+  function paint(){
+   var st2=load("shq_mme_"+n,{});var c=0;
+   stations.forEach(function(s){if(st2[s.i])c++;});
+   cnt.textContent=toAr(c)+" \u0645\u0646 "+toAr(stations.length);
+   fill.style.width=(stations.length?Math.round(c*100/stations.length):0)+"%";
+   w.setAttribute("data-full",c>=stations.length&&stations.length>0?"1":"0");
+  }
+  function toAr(x){return String(x).replace(/[0-9]/g,function(d){return "\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669"[+d];});}
+  btn.addEventListener("click",function(){
+   var o=w.getAttribute("data-open")==="1";
+   if(o){w.removeAttribute("data-open");btn.textContent="\u0627\u0641\u062A\u062D\u064A \u0627\u0644\u062E\u0631\u064A\u0637\u0629 \u25BE";}
+   else{w.setAttribute("data-open","1");btn.textContent="\u0627\u063A\u0644\u0642\u064A \u0627\u0644\u062E\u0631\u064A\u0637\u0629 \u25B4";}
+  });
+  paint();
+  return w;
+ }
+ function apply(){
+  var n=surahNo();if(!n)return;
+  var DB=window.__MM||{};var d=DB[n];if(!d)return;
+  var main=document.querySelector("main.file-card")||document.querySelector("main");if(!main)return;
+  var cur=document.getElementById("shq-mme");
+  if(cur&&cur.getAttribute("data-n")===String(n)&&main.contains(cur))return;
+  if(cur&&cur.parentNode)cur.parentNode.removeChild(cur);
+  var opened=load("shq_mme_"+n,{});
+  main.appendChild(build(n,d,opened));
+ }
+ window.addEventListener("hashchange",function(){setTimeout(apply,350);setTimeout(apply,900);});
+ setInterval(apply,900);
+ if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",apply);}else{apply();}
+})();</script></body></html>
