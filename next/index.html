@@ -313,4 +313,28 @@ if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded"
  if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",apply);}else{apply();}
 })();</script>
 <style id="shq-ayah-box">article.v-card .v-ayah{background:linear-gradient(180deg,#fff3f9,#ffe0ee)!important;border:3px solid #ff9ec4!important;border-bottom:5px solid #ec1f8c!important;border-radius:20px!important;box-shadow:0 4px 0 #ffd0e4!important;color:#7a0b3d!important;padding:16px 14px!important;margin:12px 10px!important;text-align:center!important}@media (max-width:640px){article.v-card .v-ayah{font-size:30px!important;padding:14px 10px!important;margin:10px 8px!important}}</style>
+<style id="shq-mm-css">#shq-mm-entry{display:flex;align-items:center;gap:12px;margin:14px auto 8px;max-width:760px;width:calc(100% - 20px);background:linear-gradient(135deg,#fff0f7,#ffe0ee);border:3px solid #ff9ec4;border-radius:22px;padding:13px 16px;box-shadow:0 6px 0 #ffd0e4;text-decoration:none;color:#7a0b3d}#shq-mm-entry .mmic{flex:0 0 auto;width:54px;height:54px;border-radius:16px;background:#fff;border:2px solid #ffd9e8;display:flex;align-items:center;justify-content:center;font-size:29px}#shq-mm-entry .mmtx{flex:1 1 auto;min-width:0}#shq-mm-entry b{display:block;font-size:18px;font-weight:900;color:#a3125f;line-height:1.4}#shq-mm-entry small{display:block;font-size:13px;font-weight:700;color:#b06a8c;margin-top:3px;line-height:1.5}#shq-mm-entry .mmar{flex:0 0 auto;font-size:28px;color:#ec1f8c;line-height:1}</style>
+<script>(function(){
+ function isHome(){var h=location.hash||"";return h===""||h==="#"||h==="#/";}
+ function findMain(){return document.querySelector("main.file-card")||document.querySelector("main");}
+ function build(){
+  var a=document.createElement("a");
+  a.id="shq-mm-entry"; a.href="./mm.html";
+  a.innerHTML='<span class="mmic">🗺️</span><span class="mmtx"><b>الخرائط الذهنية لحفظ جزء عم</b><small>خريطة وقصة لكل سورة، تفتحي الفروع وتفهمي السورة بسهولة</small></span><span class="mmar">‹</span>';
+  return a;
+ }
+ function apply(){
+  var home=isHome(), el=document.getElementById("shq-mm-entry");
+  if(!home){ if(el)el.remove(); return; }
+  if(el)return;
+  var main=findMain(); if(!main)return;
+  var anchor=main.querySelector("section.file-group");
+  var a=build();
+  if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(a,anchor);
+  else main.insertBefore(a,main.firstChild);
+ }
+ window.addEventListener("hashchange",function(){apply();setTimeout(apply,300);});
+ setInterval(apply,800);
+ if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",apply);}else{apply();}
+})();</script>
 </body></html>
