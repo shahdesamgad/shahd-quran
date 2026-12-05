@@ -103,10 +103,11 @@ h1{font-size:23px;line-height:1.5;text-align:center;margin:6px 0 4px;color:#b030
  <button class="reset" id="reset" type="button">↺ أعيدي الخريطة من الأول</button>
  <p class="note">الآيات والشرح من المنصة نفسها (تفسير الميسر). الخريطة للحفظ والمراجعة، ومش بديل عن قراءة السورة.</p>
 </main>
-<script src="./mm/data.js?v=2"></script>
+<script src="./mm/data.js?v=3"></script>
 <script>
 (function(){
  function arNum(n){return String(n).replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[+d]});}
+ function ayWord(n){n=+n||0;if(n===1)return 'آية';if(n===2)return 'آيتان';if(n>=3&&n<=10)return 'آيات';return 'آية';}
  var s=(location.search.match(/[?&]s=(\d+)/)||[])[1]||108;
  var DB=window.__MM||{}, d=DB[s];
  if(!d){document.getElementById("title").textContent="الخريطة دي لسه مش جاهزة";document.getElementById("map").style.display="none";return;}
@@ -114,7 +115,7 @@ h1{font-size:23px;line-height:1.5;text-align:center;margin:6px 0 4px;color:#b030
  document.getElementById("title").textContent="🗺️ خريطة سورة "+d.name;
  document.getElementById("mascot").textContent=d.mascot;
  document.getElementById("sname").textContent="سورة "+d.name;
- document.getElementById("smeta").textContent=arNum(d.ayahs)+" آيات";
+ document.getElementById("smeta").textContent=arNum(d.ayahs)+" "+ayWord(d.ayahs);
  var KEY="shq_mm_"+s, opened=[];
  try{opened=JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){opened=[];}
  function save(){try{localStorage.setItem(KEY,JSON.stringify(opened))}catch(e){}}
