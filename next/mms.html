@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffe9a8">
+<title>خريطة السورة | الخرائط الذهنية لحفظ جزء عم</title>
+<style>
+:root{--pink:#ec1f8c;--pink2:#ff7aa8;--pink3:#ff9ec4;--pink4:#ffd9e8;--pink5:#fff0f7;--deep:#7a0b3d;--plum:#5a1a6b;--gold:#ffd54a}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:"Noto Kufi Arabic","Segoe UI",Tahoma,system-ui,sans-serif;color:#5a1a3b;background:
+ radial-gradient(circle at 12% 8%,#fff7d6 0 18%,transparent 40%),radial-gradient(circle at 88% 4%,#ffe3f1 0 20%,transparent 45%),
+ linear-gradient(165deg,#fff6fb,#ffe9f3 45%,#f7ecff);min-height:100vh;padding-bottom:40px;overflow-x:hidden}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px}
+.back{display:inline-flex;align-items:center;gap:6px;background:#fff;border:2px solid var(--pink4);border-radius:99px;padding:9px 16px;color:#a3125f;font-weight:800;text-decoration:none;font-size:15px;box-shadow:0 3px 0 var(--pink4)}
+.brand{font-weight:900;color:var(--pink);font-size:16px}
+main{max-width:720px;margin:0 auto;padding:0 14px}
+h1{font-size:23px;line-height:1.5;text-align:center;margin:6px 0 4px;color:#b0306a;font-weight:900}
+.sub{text-align:center;font-size:15px;line-height:1.9;color:#8a4a6b;margin:0 auto 16px;max-width:520px}
+.hub-wrap{display:flex;justify-content:center;margin:6px 0 4px;position:relative}
+.hub{width:190px;height:190px;border-radius:50%;position:relative;background:radial-gradient(circle at 50% 35%,#fff 0 45%,#ffe4f0 100%);
+ border:6px solid #fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+ box-shadow:0 10px 0 #ffd0e4,0 0 0 12px #ffeaf4,0 18px 30px rgba(236,31,140,.18);animation:pop .7s cubic-bezier(.2,1.4,.4,1) both}
+.hub::after{content:"";position:absolute;inset:-18px;border-radius:50%;border:4px dashed #ffb3d4;opacity:.55;animation:spin 22s linear infinite}
+.hub .mascot{font-size:44px;line-height:1;animation:bob 2.6s ease-in-out infinite}
+.hub .name{font-family:Amiri,"Traditional Arabic",serif;font-size:29px;font-weight:700;color:#b0306a;margin-top:2px}
+.hub .meta{font-size:13px;font-weight:800;color:#a3125f;background:#fff0f7;border:2px solid var(--pink4);border-radius:99px;padding:2px 10px;margin-top:4px}
+.progress{display:flex;align-items:center;gap:10px;justify-content:center;margin:14px auto 14px;max-width:520px;background:#fff;
+ border:2px solid var(--pink4);border-radius:99px;padding:8px 14px;box-shadow:0 4px 0 #ffe3f0}
+.progress .bar{flex:1 1 auto;height:14px;background:#ffe9f3;border-radius:99px;overflow:hidden;border:2px solid var(--pink4)}
+.progress .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffd54a,#ff9ad0);border-radius:99px;transition:width .4s}
+.progress .num{font-weight:900;font-size:14px;color:#a3125f;white-space:nowrap}
+.map{position:relative;padding:6px 0}
+.spine{position:absolute;top:0;bottom:20px;right:50%;transform:translateX(50%);border-right:6px dashed #ffc2dc;opacity:.9;z-index:0}
+.branch{position:relative;z-index:1;background:#fff;border:3px solid var(--pink4);border-radius:22px;margin:0 auto 16px;max-width:620px;
+ box-shadow:0 6px 0 #ffe3f0;overflow:hidden;animation:rise .55s ease both}
+.branch .node{position:absolute;top:10px;right:10px;width:42px;height:42px;border-radius:50%;background:linear-gradient(180deg,var(--pink2),var(--pink));
+ color:#fff;font-weight:900;font-size:19px;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 0 #d0186f;z-index:2}
+.branch[data-open="1"] .node{background:linear-gradient(180deg,#ffd54a,#ffb400);color:#6b3d00;box-shadow:0 3px 0 #d99400}
+.bhead{display:flex;align-items:center;gap:10px;padding:14px 62px 14px 16px;cursor:pointer;-webkit-tap-highlight-color:transparent;min-height:64px}
+.bhead .ic{flex:0 0 auto;width:48px;height:48px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:26px;
+ background:linear-gradient(180deg,#fff3f9,#ffe0ee);border:2px solid var(--pink4)}
+.bhead .tx{flex:1 1 auto;min-width:0}
+.bhead .t{display:block;font-weight:900;font-size:18px;color:#a3125f;line-height:1.4}
+.bhead .hint{display:block;font-size:13px;color:#b07a95;font-weight:700;margin-top:3px;line-height:1.5}
+.branch[data-open="1"] .bhead .hint{color:#ec1f8c}
+.bhead .chev{flex:0 0 auto;font-size:20px;color:#ff9ec4;transition:transform .25s}
+.branch[data-open="1"] .bhead .chev{transform:rotate(180deg);color:var(--pink)}
+.bbody{max-height:0;overflow:hidden;transition:max-height .5s ease}
+.branch[data-open="1"] .bbody{max-height:2400px}
+.bin{padding:0 14px 14px}
+.part{margin-bottom:12px}
+.pnum{display:inline-block;font-size:12px;font-weight:900;color:#fff;background:var(--pink);border-radius:99px;padding:2px 10px;margin-bottom:6px}
+.ayah{font-family:Amiri,"Traditional Arabic",serif;font-size:26px;line-height:2.1;text-align:center;
+ background:linear-gradient(180deg,#fff3f9,#ffe0ee);border:3px solid var(--pink3);border-bottom:5px solid var(--pink);border-radius:18px;
+ box-shadow:0 4px 0 #ffd0e4;color:var(--deep);padding:12px 10px;margin:0 0 8px}
+.tafsir{font-size:16.5px;line-height:1.95;color:var(--plum);font-weight:700;background:#fff8fc;border:2px dashed var(--pink4);border-radius:16px;padding:10px 12px}
+.tafsir .lbl{display:inline-block;font-size:12px;font-weight:900;color:#fff;background:var(--pink);border-radius:99px;padding:2px 10px;margin-inline-end:6px}
+.celebrate{display:none;margin:0 auto 16px;max-width:520px;text-align:center;background:linear-gradient(180deg,#ffd54a,#ffb400);color:#5a2b00;
+ border:3px solid #fff;border-radius:22px;padding:14px;font-weight:900;font-size:18px;box-shadow:0 6px 0 #e0a000}
+.celebrate.show{display:block;animation:pop .5s cubic-bezier(.2,1.5,.4,1) both}
+.confetti{position:fixed;top:-20px;font-size:20px;pointer-events:none;z-index:50;animation:fall 3s linear forwards}
+.story h2{font-size:20px;color:#b0306a;text-align:center;margin:20px 0 4px}
+.story .s-sub{text-align:center;font-size:14px;color:#8a4a6b;margin:0 0 12px}
+.bubble{display:flex;gap:12px;align-items:flex-start;background:#fff;border:3px solid var(--pink4);border-radius:20px;padding:12px 14px;margin:0 auto 12px;max-width:600px;box-shadow:0 5px 0 #ffe3f0}
+.bubble .bic{flex:0 0 auto;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;background:linear-gradient(180deg,#fff3f9,#ffe0ee);border:2px solid var(--pink4)}
+.bubble p{margin:0;font-size:16.5px;line-height:1.95;color:var(--plum);font-weight:700}
+.reset{display:block;margin:16px auto 0;background:#fff;border:2px solid var(--pink4);border-radius:99px;padding:10px 18px;font:inherit;font-weight:800;font-size:15px;color:#a3125f;box-shadow:0 3px 0 var(--pink4);cursor:pointer}
+.note{max-width:600px;margin:16px auto 0;text-align:center;font-size:13px;color:#a07a90;line-height:1.8}
+@keyframes pop{from{transform:scale(.75);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes rise{from{transform:translateY(16px);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes bob{50%{transform:translateY(-6px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes fall{to{transform:translateY(105vh) rotate(360deg);opacity:.9}}
+@media (max-width:420px){.hub{width:168px;height:168px}.hub .name{font-size:26px}.ayah{font-size:23px}h1{font-size:20px}.bhead .t{font-size:17px}}
+</style>
+</head>
+<body>
+<header class="top">
+ <a class="back" href="./mm.html">‹ كل الخرائط</a>
+ <div class="brand">الخرائط الذهنية</div>
+</header>
+<main>
+ <h1 id="title">🗺️ خريطة السورة</h1>
+ <p class="sub">اضغطي على كل محطة تشوفي الآيات ومعناها، ولما تفتحي كل المحطات تطلع لك نجمة 🎉</p>
+ <div class="progress"><span class="num" id="pnum">٠ من ٠</span><span class="bar"><i id="pbar"></i></span></div>
+ <div class="celebrate" id="celebrate">🎉 برافو! خلّصتي الخريطة</div>
+ <section class="map" id="map">
+  <div class="spine" aria-hidden="true"></div>
+  <div class="hub-wrap"><div class="hub">
+   <div class="mascot" id="mascot">🐥</div>
+   <div class="name" id="sname">سورة</div>
+   <div class="meta" id="smeta">٠ آيات</div>
+  </div></div>
+  <div id="branches"></div>
+ </section>
+ <section class="story" id="storyWrap" style="display:none">
+  <h2>حكاية السورة 🎬</h2>
+  <p class="s-sub">نفس كلام التفسير، على شكل حكاية صغيرة</p>
+  <div id="story"></div>
+ </section>
+ <button class="reset" id="reset" type="button">↺ أعيدي الخريطة من الأول</button>
+ <p class="note">الآيات والشرح من المنصة نفسها (تفسير الميسر). الخريطة للحفظ والمراجعة، ومش بديل عن قراءة السورة.</p>
+</main>
+<script src="./mm/data.js?v=1"></script>
+<script>
+(function(){
+ function arNum(n){return String(n).replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[+d]});}
+ var s=(location.search.match(/[?&]s=(\d+)/)||[])[1]||108;
+ var DB=window.__MM||{}, d=DB[s];
+ if(!d){document.getElementById("title").textContent="الخريطة دي لسه مش جاهزة";document.getElementById("map").style.display="none";return;}
+ document.title="خريطة سورة "+d.name+" | الخرائط الذهنية";
+ document.getElementById("title").textContent="🗺️ خريطة سورة "+d.name;
+ document.getElementById("mascot").textContent=d.mascot;
+ document.getElementById("sname").textContent="سورة "+d.name;
+ document.getElementById("smeta").textContent=arNum(d.ayahs)+" آيات";
+ var KEY="shq_mm_"+s, opened=[];
+ try{opened=JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){opened=[];}
+ function save(){try{localStorage.setItem(KEY,JSON.stringify(opened))}catch(e){}}
+ var box=document.getElementById("branches");
+ d.stations.forEach(function(st,idx){
+  var el=document.createElement("div");el.className="branch";el.setAttribute("data-i",idx);
+  el.style.animationDelay=(0.1*(idx+1))+"s";
+  var inner='';
+  st.parts.forEach(function(p){
+   inner+='<div class="part"><span class="pnum">آية '+arNum(p.n)+'</span><div class="ayah">'+p.ayah+'</div>'+
+          '<div class="tafsir"><span class="lbl">المعنى</span>'+p.tafsir+'</div></div>';
+  });
+  el.innerHTML='<div class="node">'+arNum(st.i)+'</div>'+
+   '<div class="bhead" role="button" tabindex="0" aria-expanded="false">'+
+    '<span class="ic">'+st.icon+'</span><span class="tx"><span class="t">'+st.title+'</span><span class="hint">'+st.hint+'</span></span><span class="chev">▾</span></div>'+
+   '<div class="bbody"><div class="bin">'+inner+'</div></div>';
+  var head=el.querySelector(".bhead");
+  function tog(){
+   var on=el.getAttribute("data-open")==="1";
+   if(on){el.setAttribute("data-open","0");head.setAttribute("aria-expanded","false");}
+   else{el.setAttribute("data-open","1");head.setAttribute("aria-expanded","true");spark();}
+   var k=String(idx);
+   if(!on){if(opened.indexOf(k)<0)opened.push(k);}else{opened=opened.filter(function(x){return x!==k});}
+   save();update();
+  }
+  head.addEventListener("click",tog);
+  head.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();tog();}});
+  box.appendChild(el);
+ });
+ if(d.story&&d.story.length){
+  var sw=document.getElementById("storyWrap"),sb=document.getElementById("story");
+  sw.style.display="block";
+  d.story.forEach(function(row){
+   var b=document.createElement("div");b.className="bubble";
+   b.innerHTML='<span class="bic">'+row[0]+'</span><p>'+row[1]+'</p>';
+   sb.appendChild(b);
+  });
+ }
+ function update(){
+  var total=d.stations.length,n=opened.length;
+  document.getElementById("pnum").textContent=arNum(n)+" من "+arNum(total);
+  document.getElementById("pbar").style.width=Math.round(n*100/total)+"%";
+  var all=n>=total;
+  document.getElementById("celebrate").textContent="🎉 برافو! خلّصتي خريطة سورة "+d.name;
+  document.getElementById("celebrate").classList.toggle("show",all);
+  if(all&&!document.body.getAttribute("data-done")){document.body.setAttribute("data-done","1");confetti();}
+  if(!all)document.body.removeAttribute("data-done");
+ }
+ function spark(){
+  var sp=document.createElement("span");sp.textContent="✨";sp.className="confetti";
+  sp.style.right=(20+Math.random()*60)+"%";sp.style.left="auto";sp.style.animationDuration="1.4s";sp.style.fontSize="22px";
+  document.body.appendChild(sp);setTimeout(function(){sp.remove()},1500);
+ }
+ function confetti(){
+  var chars=["⭐","🎉","✨","🎈","💖"];
+  for(var i=0;i<20;i++){
+   var sp=document.createElement("span");sp.className="confetti";sp.textContent=chars[i%chars.length];
+   sp.style.right=(Math.random()*92)+"%";sp.style.left="auto";sp.style.animationDelay=(i*0.08)+"s";sp.style.fontSize=(16+Math.random()*12)+"px";
+   document.body.appendChild(sp);setTimeout(function(){sp.remove()},4200);
+  }
+ }
+ opened.forEach(function(k){
+  var el=box.querySelector('.branch[data-i="'+k+'"]');
+  if(el){el.setAttribute("data-open","1");el.querySelector(".bhead").setAttribute("aria-expanded","true");}
+ });
+ document.getElementById("reset").addEventListener("click",function(){
+  opened=[];save();
+  [].forEach.call(box.querySelectorAll(".branch"),function(el){el.setAttribute("data-open","0");el.querySelector(".bhead").setAttribute("aria-expanded","false");});
+  document.body.removeAttribute("data-done");update();
+ });
+ update();
+})();
+</script>
+</body>
+</html>
