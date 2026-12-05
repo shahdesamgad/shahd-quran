@@ -45,10 +45,11 @@ h1{font-size:24px;line-height:1.5;text-align:center;margin:6px 0 6px;color:#b030
  <div class="soon" id="soon">بنزوّد سور جديدة كل يوم، والسور اللي لسه مش موجودة هتلاقيها هنا قريب إن شاء الله.</div>
  <p class="note">الآيات والشرح من المنصة نفسها (تفسير الميسر)، والخريطة للحفظ والمراجعة.</p>
 </main>
-<script src="./mm/data.js?v=2"></script>
+<script src="./mm/data.js?v=3"></script>
 <script>
 (function(){
  function arNum(n){return String(n).replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[+d]});}
+ function ayWord(n){n=+n||0;if(n===1)return 'آية';if(n===2)return 'آيتان';if(n>=3&&n<=10)return 'آيات';return 'آية';}
  var DB=window.__MM||{};
  var keys=Object.keys(DB).map(Number).sort(function(a,b){return a-b;});
  var grid=document.getElementById("grid");
@@ -57,7 +58,7 @@ h1{font-size:24px;line-height:1.5;text-align:center;margin:6px 0 6px;color:#b030
   var a=document.createElement("a");
   a.className="card";a.href="./mms.html?s="+n;a.style.animationDelay=(0.05*i)+"s";
   a.innerHTML='<span class="m">'+d.mascot+'</span><span class="n">سورة '+d.name+'</span>'+
-   '<span class="c">'+arNum(d.ayahs)+' آيات</span><span class="go">افتحي الخريطة ‹</span>';
+   '<span class="c">'+arNum(d.ayahs)+' '+ayWord(d.ayahs)+'</span><span class="go">افتحي الخريطة ‹</span>';
   grid.appendChild(a);
  });
 })();
