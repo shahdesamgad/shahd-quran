@@ -6,117 +6,31 @@
 <meta name="theme-color" content="#ffe9a8">
 <title>الخرائط الذهنية لحفظ جزء عم | منصة المعلمة شهد عصام جاد</title>
 <style>
-:root{
- --pink:#ec1f8c;--pink2:#ff7aa8;--pink3:#ff9ec4;--pink4:#ffd9e8;--pink5:#fff0f7;
- --deep:#7a0b3d;--plum:#5a1a6b;--gold:#ffd54a;
-}
+:root{--pink:#ec1f8c;--pink2:#ff7aa8;--pink3:#ff9ec4;--pink4:#ffd9e8;--pink5:#fff0f7;--deep:#7a0b3d;--plum:#5a1a6b;--gold:#ffd54a}
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
-body{
- font-family:"Noto Kufi Arabic","Segoe UI",Tahoma,system-ui,sans-serif;
- color:#5a1a3b;background:
-  radial-gradient(circle at 12% 8%,#fff7d6 0 18%,transparent 40%),
-  radial-gradient(circle at 88% 4%,#ffe3f1 0 20%,transparent 45%),
-  linear-gradient(165deg,#fff6fb,#ffe9f3 45%,#f7ecff);
- min-height:100vh;padding-bottom:40px;
- overflow-x:hidden;
-}
+body{font-family:"Noto Kufi Arabic","Segoe UI",Tahoma,system-ui,sans-serif;color:#5a1a3b;background:
+ radial-gradient(circle at 12% 8%,#fff7d6 0 18%,transparent 40%),radial-gradient(circle at 88% 4%,#ffe3f1 0 20%,transparent 45%),
+ linear-gradient(165deg,#fff6fb,#ffe9f3 45%,#f7ecff);min-height:100vh;padding-bottom:40px;overflow-x:hidden}
 .top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px}
-.back{display:inline-flex;align-items:center;gap:6px;background:#fff;border:2px solid var(--pink4);
- border-radius:99px;padding:9px 16px;color:#a3125f;font-weight:800;text-decoration:none;font-size:15px;
- box-shadow:0 3px 0 var(--pink4)}
+.back{display:inline-flex;align-items:center;gap:6px;background:#fff;border:2px solid var(--pink4);border-radius:99px;padding:9px 16px;color:#a3125f;font-weight:800;text-decoration:none;font-size:15px;box-shadow:0 3px 0 var(--pink4)}
 .brand{font-weight:900;color:var(--pink);font-size:16px}
 main{max-width:720px;margin:0 auto;padding:0 14px}
 h1{font-size:24px;line-height:1.5;text-align:center;margin:6px 0 6px;color:#b0306a;font-weight:900}
-.sub{text-align:center;font-size:15px;line-height:1.9;color:#8a4a6b;margin:0 auto 18px;max-width:520px}
-
-/* ===== hub ===== */
-.hub-wrap{display:flex;justify-content:center;margin:6px 0 4px;position:relative}
-.hub{
- width:196px;height:196px;border-radius:50%;position:relative;
- background:radial-gradient(circle at 50% 35%,#fff 0 45%,#ffe4f0 100%);
- border:6px solid #fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
- box-shadow:0 10px 0 #ffd0e4,0 0 0 12px #ffeaf4,0 18px 30px rgba(236,31,140,.18);
- animation:pop .7s cubic-bezier(.2,1.4,.4,1) both;
-}
-.hub::after{content:"";position:absolute;inset:-18px;border-radius:50%;border:4px dashed #ffb3d4;opacity:.55;
- animation:spin 22s linear infinite}
-.hub .mascot{font-size:46px;line-height:1;animation:bob 2.6s ease-in-out infinite}
-.hub .name{font-family:Amiri,"Traditional Arabic",serif;font-size:31px;font-weight:700;color:#b0306a;margin-top:2px}
-.hub .meta{font-size:13px;font-weight:800;color:#a3125f;background:#fff0f7;border:2px solid var(--pink4);
- border-radius:99px;padding:2px 10px;margin-top:4px}
-
-/* ===== spine + branches ===== */
-.map{position:relative;padding:26px 0 6px}
-.spine{position:absolute;top:0;bottom:26px;right:50%;transform:translateX(50%);width:0;
- border-right:6px dashed #ffc2dc;z-index:0;opacity:.9}
-.branch{position:relative;z-index:1;background:#fff;border:3px solid var(--pink4);border-radius:22px;
- margin:0 auto 18px;max-width:620px;box-shadow:0 6px 0 #ffe3f0;overflow:hidden;
- animation:rise .55s ease both}
-.branch .node{position:absolute;top:10px;right:10px;width:42px;height:42px;border-radius:50%;
- background:linear-gradient(180deg,var(--pink2),var(--pink));color:#fff;font-weight:900;font-size:19px;
- display:flex;align-items:center;justify-content:center;box-shadow:0 3px 0 #d0186f;z-index:2}
-.branch[data-open="1"] .node{background:linear-gradient(180deg,#ffd54a,#ffb400);color:#6b3d00;box-shadow:0 3px 0 #d99400}
-.bhead{display:flex;align-items:center;gap:10px;padding:14px 62px 14px 16px;cursor:pointer;
- -webkit-tap-highlight-color:transparent;min-height:64px}
-.bhead .ic{flex:0 0 auto;width:48px;height:48px;border-radius:16px;display:flex;align-items:center;justify-content:center;
- font-size:26px;background:linear-gradient(180deg,#fff3f9,#ffe0ee);border:2px solid var(--pink4)}
-.bhead .tx{flex:1 1 auto;min-width:0}
-.bhead .t{display:block;font-weight:900;font-size:18px;color:#a3125f;line-height:1.4}
-.bhead .hint{display:block;font-size:13px;color:#b07a95;font-weight:700;margin-top:3px;line-height:1.5}
-.branch[data-open="1"] .bhead .hint{color:#ec1f8c}
-.bhead .chev{flex:0 0 auto;font-size:20px;color:#ff9ec4;transition:transform .25s}
-.branch[data-open="1"] .bhead .chev{transform:rotate(180deg);color:var(--pink)}
-.bbody{max-height:0;overflow:hidden;transition:max-height .45s ease}
-.branch[data-open="1"] .bbody{max-height:900px}
-.bin{padding:0 16px 16px}
-.ayah{font-family:Amiri,"Traditional Arabic",serif;font-size:27px;line-height:2.1;text-align:center;
- background:linear-gradient(180deg,#fff3f9,#ffe0ee);border:3px solid var(--pink3);border-bottom:5px solid var(--pink);
- border-radius:18px;box-shadow:0 4px 0 #ffd0e4;color:var(--deep);padding:14px 10px;margin:0 0 12px}
-.tafsir{font-size:17px;line-height:1.95;color:var(--plum);font-weight:700;background:#fff8fc;
- border:2px dashed var(--pink4);border-radius:16px;padding:10px 12px}
-.tafsir .lbl{display:inline-block;font-size:12px;font-weight:900;color:#fff;background:var(--pink);
- border-radius:99px;padding:2px 10px;margin-inline-end:6px}
-
-/* ===== progress + celebrate ===== */
-.progress{display:flex;align-items:center;gap:10px;justify-content:center;margin:2px auto 16px;max-width:520px;
- background:#fff;border:2px solid var(--pink4);border-radius:99px;padding:8px 14px;box-shadow:0 4px 0 #ffe3f0}
-.progress .bar{flex:1 1 auto;height:14px;background:#ffe9f3;border-radius:99px;overflow:hidden;border:2px solid var(--pink4)}
-.progress .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffd54a,#ff9ad0);
- border-radius:99px;transition:width .4s}
-.progress .num{font-weight:900;font-size:14px;color:#a3125f;white-space:nowrap}
-.celebrate{display:none;margin:0 auto 18px;max-width:520px;text-align:center;background:linear-gradient(180deg,#ffd54a,#ffb400);
- color:#5a2b00;border:3px solid #fff;border-radius:22px;padding:14px;font-weight:900;font-size:18px;
- box-shadow:0 6px 0 #e0a000}
-.celebrate.show{display:block;animation:pop .5s cubic-bezier(.2,1.5,.4,1) both}
-.confetti{position:fixed;top:-20px;font-size:20px;pointer-events:none;z-index:50;animation:fall 3s linear forwards}
-
-/* ===== story ===== */
-.story{margin-top:8px}
-.story h2{font-size:20px;color:#b0306a;text-align:center;margin:22px 0 4px}
-.story .s-sub{text-align:center;font-size:14px;color:#8a4a6b;margin:0 0 14px}
-.bubble{display:flex;gap:12px;align-items:flex-start;background:#fff;border:3px solid var(--pink4);
- border-radius:20px;padding:12px 14px;margin:0 auto 12px;max-width:600px;box-shadow:0 5px 0 #ffe3f0;
- animation:rise .6s ease both}
-.bubble .bic{flex:0 0 auto;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;
- font-size:24px;background:linear-gradient(180deg,#fff3f9,#ffe0ee);border:2px solid var(--pink4)}
-.bubble p{margin:0;font-size:16.5px;line-height:1.95;color:var(--plum);font-weight:700}
-.note{max-width:600px;margin:16px auto 0;text-align:center;font-size:13px;color:#a07a90;line-height:1.8}
-.reset{display:block;margin:14px auto 0;background:#fff;border:2px solid var(--pink4);border-radius:99px;
- padding:10px 18px;font:inherit;font-weight:800;font-size:15px;color:#a3125f;box-shadow:0 3px 0 var(--pink4);cursor:pointer}
-
-@keyframes pop{from{transform:scale(.75);opacity:0}to{transform:scale(1);opacity:1}}
-@keyframes rise{from{transform:translateY(16px);opacity:0}to{transform:translateY(0);opacity:1}}
-@keyframes bob{50%{transform:translateY(-6px)}}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes fall{to{transform:translateY(105vh) rotate(360deg);opacity:.9}}
-@media (max-width:420px){
- .hub{width:170px;height:170px}
- .hub .name{font-size:27px}
- .ayah{font-size:24px}
- h1{font-size:21px}
- .bhead .t{font-size:17px}
-}
+.sub{text-align:center;font-size:15px;line-height:1.9;color:#8a4a6b;margin:0 auto 18px;max-width:540px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:6px}
+.card{display:flex;flex-direction:column;align-items:center;gap:6px;background:#fff;border:3px solid var(--pink4);border-radius:22px;
+ padding:14px 10px 12px;text-decoration:none;color:#7a0b3d;box-shadow:0 6px 0 #ffe3f0;transition:transform .12s;animation:rise .5s ease both}
+.card:active{transform:translateY(2px);box-shadow:0 4px 0 #ffe3f0}
+.card .m{font-size:38px;line-height:1;animation:bob 3s ease-in-out infinite}
+.card .n{font-family:Amiri,"Traditional Arabic",serif;font-size:22px;font-weight:700;color:#b0306a;text-align:center;line-height:1.3}
+.card .c{font-size:12px;font-weight:800;color:#a3125f;background:#fff0f7;border:2px solid var(--pink4);border-radius:99px;padding:2px 10px}
+.card .go{font-size:13px;font-weight:900;color:#ec1f8c;margin-top:2px}
+.soon{max-width:600px;margin:20px auto 0;text-align:center;background:#fff;border:3px dashed var(--pink4);border-radius:20px;padding:12px 14px;font-size:14px;font-weight:700;color:#a07a90;line-height:1.9}
+.note{max-width:600px;margin:14px auto 0;text-align:center;font-size:13px;color:#a07a90;line-height:1.8}
+@keyframes rise{from{transform:translateY(14px);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes bob{50%{transform:translateY(-5px)}}
+@media (max-width:420px){.grid{grid-template-columns:repeat(2,1fr);gap:10px}h1{font-size:21px}.card .m{font-size:32px}.card .n{font-size:20px}}
 </style>
 </head>
 <body>
@@ -126,140 +40,26 @@ h1{font-size:24px;line-height:1.5;text-align:center;margin:6px 0 6px;color:#b030
 </header>
 <main>
  <h1>🗺️ الخرائط الذهنية لحفظ جزء عم</h1>
- <p class="sub">خريطة واحدة لكل سورة. اضغطي على كل فرع تشوفي معناه، ولما تفتحي كل الفروع تطلع لك نجمة 🎉</p>
-
- <div class="progress" id="prog">
-  <span class="num" id="pnum">٠ من ٠</span>
-  <span class="bar"><i id="pbar"></i></span>
- </div>
- <div class="celebrate" id="celebrate">🎉 برافو! خلّصتي خريطة سورة الكوثر</div>
-
- <section class="map" id="map">
-  <div class="spine" aria-hidden="true"></div>
-  <div class="hub-wrap">
-   <div class="hub">
-    <div class="mascot" id="mascot">🐥</div>
-    <div class="name" id="sname">سورة الكوثر</div>
-    <div class="meta" id="smeta">٣ آيات</div>
-   </div>
-  </div>
-  <div id="branches"></div>
- </section>
-
- <section class="story">
-  <h2>حكاية السورة 🎬</h2>
-  <p class="s-sub">نفس كلام التفسير، بس على شكل حكاية صغيرة</p>
-  <div id="story"></div>
- </section>
-
- <button class="reset" id="reset" type="button">↺ أعيدي الخريطة من الأول</button>
- <p class="note">الشرح من تفسير الميسر اللي في صفحة السورة. الخريطة للحفظ والمراجعة، ومش بديل عن قراءة السورة نفسها.</p>
+ <p class="sub">اختاري السورة، واضغطي على كل محطة في الخريطة تشوفي الآيات ومعناها. لما تفتحي كل المحطات تطلع لك نجمة 🎉</p>
+ <div class="grid" id="grid"></div>
+ <div class="soon" id="soon">بنزوّد سور جديدة كل يوم، والسور اللي لسه مش موجودة هتلاقيها هنا قريب إن شاء الله.</div>
+ <p class="note">الآيات والشرح من المنصة نفسها (تفسير الميسر)، والخريطة للحفظ والمراجعة.</p>
 </main>
-
+<script src="./mm/data.js?v=1"></script>
 <script>
 (function(){
- var MM = {
-  108:{
-   name:"الكوثر", mascot:"🐥", ayatCount:3,
-   branches:[
-    {icon:"🎁", title:"الخير الكتير", hint:"ربنا أدى نبيه خير كبير", ayah:"إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ",
-     tafsir:"إحنا أديناك يا نبي الخير الكتير. في الدنيا والآخرة. ومنه نهر الكوثر في الجنة."},
-    {icon:"🤲", title:"صلّي واذبحي لله", hint:"العبادة كلها لله وحده", ayah:"فَصَلِّ لِرَبِّكَ وَانْحَرْ",
-     tafsir:"فأخلص لربك صلاتك كلها. واذبح ذبيحتك له. وعلى اسمه وحده."},
-    {icon:"💔", title:"اللي بيكرهك خسران", hint:"اللي يبغض الهدى هو المقطوع", ayah:"إِنَّ شَانِئَكَ هُوَ الْأَبْتَرُ",
-     tafsir:"إن اللي بيبغضك. وبيبغض الهدى والنور اللي جبتهم. هو المنقطع أثره. المقطوع من كل خير."}
-   ],
-   story:[
-    {icon:"🎁", text:"ربنا قال لنبيه ﷺ: إحنا أديناك الخير الكتير في الدنيا والآخرة، ومنه نهر الكوثر في الجنة."},
-    {icon:"🤲", text:"وبعد كده قال له: خلّي صلاتك كلها لربك، واذبح ذبيحتك له وعلى اسمه وحده."},
-    {icon:"💔", text:"واللي يبغض النبي ويبغض الهدى والنور اللي جابه، هو المنقطع أثره، المقطوع من كل خير."}
-   ]
-  }
- };
  function arNum(n){return String(n).replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[+d]});}
- var KEY="shq_mm_108";
- function load(){try{return JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){return []}}
- function save(a){try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}}
-
- var d=MM[108];
- var opened=load();
- document.getElementById("mascot").textContent=d.mascot;
- document.getElementById("sname").textContent="سورة "+d.name;
- document.getElementById("smeta").textContent=arNum(d.ayatCount)+" آيات";
-
- var box=document.getElementById("branches");
- d.branches.forEach(function(b,i){
-  var el=document.createElement("div");
-  el.className="branch"; el.setAttribute("data-i",i);
-  el.style.animationDelay=(0.12*(i+1))+"s";
-  el.innerHTML='<div class="node">'+arNum(i+1)+'</div>'+
-   '<div class="bhead" role="button" tabindex="0" aria-expanded="false">'+
-    '<span class="ic">'+b.icon+'</span>'+
-    '<span class="tx"><span class="t">'+b.title+'</span><span class="hint">'+b.hint+'</span></span>'+
-    '<span class="chev">▾</span>'+
-   '</div>'+
-   '<div class="bbody"><div class="bin">'+
-    '<div class="ayah">'+b.ayah+'</div>'+
-    '<div class="tafsir"><span class="lbl">المعنى</span>'+b.tafsir+'</div>'+
-   '</div></div>';
-  var head=el.querySelector(".bhead");
-  function tog(){
-   var on=el.getAttribute("data-open")==="1";
-   if(on){el.setAttribute("data-open","0");head.setAttribute("aria-expanded","false");}
-   else{el.setAttribute("data-open","1");head.setAttribute("aria-expanded","true");spark(el);}
-   var cur=load();var k=String(i);
-   if(!on){if(cur.indexOf(k)<0)cur.push(k);}else{cur=cur.filter(function(x){return x!==k});}
-   opened=cur;save(cur);update();
-  }
-  head.addEventListener("click",tog);
-  head.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();tog();}});
-  box.appendChild(el);
+ var DB=window.__MM||{};
+ var keys=Object.keys(DB).map(Number).sort(function(a,b){return a-b;});
+ var grid=document.getElementById("grid");
+ keys.forEach(function(n,i){
+  var d=DB[n];
+  var a=document.createElement("a");
+  a.className="card";a.href="./mms.html?s="+n;a.style.animationDelay=(0.05*i)+"s";
+  a.innerHTML='<span class="m">'+d.mascot+'</span><span class="n">سورة '+d.name+'</span>'+
+   '<span class="c">'+arNum(d.ayahs)+' آيات</span><span class="go">افتحي الخريطة ‹</span>';
+  grid.appendChild(a);
  });
-
- var sb=document.getElementById("story");
- d.story.forEach(function(s,i){
-  var el=document.createElement("div");
-  el.className="bubble"; el.style.animationDelay=(0.1*i)+"s";
-  el.innerHTML='<span class="bic">'+s.icon+'</span><p>'+s.text+'</p>';
-  sb.appendChild(el);
- });
-
- function update(){
-  var n=opened.length, total=d.branches.length;
-  document.getElementById("pnum").textContent=arNum(n)+" من "+arNum(total);
-  document.getElementById("pbar").style.width=Math.round(n*100/total)+"%";
-  var all=n>=total;
-  document.getElementById("celebrate").classList.toggle("show",all);
-  if(all&&!document.body.getAttribute("data-done")){document.body.setAttribute("data-done","1");confetti();}
-  if(!all)document.body.removeAttribute("data-done");
- }
- function spark(el){
-  var s=document.createElement("span");
-  s.textContent="✨"; s.className="confetti"; s.style.right=(20+Math.random()*60)+"%";
-  s.style.left="auto"; s.style.animationDuration="1.4s"; s.style.fontSize="22px";
-  document.body.appendChild(s); setTimeout(function(){s.remove()},1500);
- }
- function confetti(){
-  var chars=["⭐","🎉","✨","🎈","💖"];
-  for(var i=0;i<20;i++){
-   var s=document.createElement("span");
-   s.className="confetti"; s.textContent=chars[i%chars.length];
-   s.style.right=(Math.random()*92)+"%"; s.style.left="auto";
-   s.style.animationDelay=(i*0.08)+"s"; s.style.fontSize=(16+Math.random()*12)+"px";
-   document.body.appendChild(s); setTimeout(function(){s.remove()},4200);
-  }
- }
- // restore opened branches
- opened.forEach(function(k){
-  var el=box.querySelector('.branch[data-i="'+k+'"]');
-  if(el){el.setAttribute("data-open","1");el.querySelector(".bhead").setAttribute("aria-expanded","true");}
- });
- document.getElementById("reset").addEventListener("click",function(){
-  save([]);opened=[];
-  [].forEach.call(box.querySelectorAll(".branch"),function(el){el.setAttribute("data-open","0");el.querySelector(".bhead").setAttribute("aria-expanded","false");});
-  document.body.removeAttribute("data-done");update();
- });
- update();
 })();
 </script>
 </body>
