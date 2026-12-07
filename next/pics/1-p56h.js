@@ -1,1 +1,0 @@
-(function(){var v=((location.search.match(/[?&]v=(\d+)/)||[])[1]||'1');var P={};[10,11,12,13,14,15,16,25,26,27,28,29,30,31,32].forEach(function(n){P['56:'+n]='./pics/s56-'+n+'.jpg?v='+v;});window.__PICS=Object.assign(window.__PICS||{},P);})();
