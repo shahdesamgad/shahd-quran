@@ -331,7 +331,8 @@ function boot(){
  function pics(){return [].slice.call(document.querySelectorAll('section.file-group>article.v-card')).filter(function(c){var i=c.querySelector('.v-img img');return i&&i.getAttribute('src');});}
  function numOf(c){var i=c.querySelector('.v-img img');var s=i&&i.getAttribute('src');var P=window.__PICS||{};for(var k in P){if(P[k]===s)return parseInt(k.split(':')[1],10);}return 0;}
  function ar(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.charAt(+d);});}
- function show(i){list=pics();if(!list.length)return;if(i<0)i=0;if(i>list.length-1)i=list.length-1;idx=i;var c=list[i];var im=c.querySelector('.v-img img');img.src=im.getAttribute('src');num.textContent='آية '+ar(numOf(c)||(i+1));bp.disabled=(i===0);bn.disabled=(i===list.length-1);}
+ function bigUrl(n){return './pics/big/56-'+n+'.jpg?v='+((location.search.match(/[?&]v=(\d+)/)||[])[1]||'1');}
+ function show(i){list=pics();if(!list.length)return;if(i<0)i=0;if(i>list.length-1)i=list.length-1;idx=i;var c=list[i];var im=c.querySelector('.v-img img');var small=im.getAttribute('src');var n=numOf(c)||(i+1);img.onerror=function(){img.onerror=null;img.src=small;};img.src=bigUrl(n);num.textContent='آية '+ar(n);bp.disabled=(i===0);bn.disabled=(i===list.length-1);var nc=list[i+1];if(nc){var pi=new Image();pi.src=bigUrl(numOf(nc)||(i+2));}}
  function open(c){list=pics();var i=list.indexOf(c);if(i<0)i=0;show(i);ov.classList.add('on');document.documentElement.classList.add('pv-lock');document.body.classList.add('pv-lock');}
  function close(){ov.classList.remove('on');document.documentElement.classList.remove('pv-lock');document.body.classList.remove('pv-lock');img.removeAttribute('src');}
  ov.addEventListener('click',function(e){if(e.target===ov||e.target===img)close();});
