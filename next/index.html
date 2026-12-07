@@ -409,19 +409,21 @@ if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded"
  if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",apply);}else{apply();}
 })();</script><style>img.mpst{width:38px!important;height:38px!important;object-fit:cover;border-radius:11px;margin-inline-end:8px;border:2px solid #ffd9e8;box-shadow:0 2px 0 #ffd9e8;vertical-align:middle;flex:0 0 auto}</style>
 <script>(function(){var S=107;
-function age(c){return "35";}
-function apply(){var M=window.__MPIC;if(!M)return;
-document.querySelectorAll("article.v-card").forEach(function(c){var n=+((c.id||"").replace("a",""));if(!n)return;
-var img=c.querySelector(".v-img img");if(!img)return;var k=S+":"+n+":"+age(c);var src=M[k];if(!src)return;
-if(img.getAttribute("data-mp")!==k){img.setAttribute("data-mp",k);img.src=src;}});}
-function stn(){var M=window.__MPIC;if(!M)return;
-document.querySelectorAll(".mme-st[data-i]").forEach(function(b){var i=+b.getAttribute("data-i");var src=M["mm107:"+i];if(!src)return;
+function M(){return window.__MPIC||{};}
+function prime(){var m=M(),changed=false;Object.keys(m).forEach(function(k){var p=k.split(":");if(p[0]==="107"&&p.length===3){window.__PICS=window.__PICS||{};var kk="107:"+p[1];if(window.__PICS[kk]!==m[k]){window.__PICS[kk]=m[k];changed=true;}}});return changed;}
+function cardImg(){var a=document.querySelector("article.v-card");return a&&a.querySelector(".v-img img");}
+function needFix(){var im=cardImg();if(!im)return false;var want=M()["107:1:35"];return !!want&&im.src!==want;}
+function nudge(){if(window.__mpN)return;if(!/#\/surah\/107/.test(location.hash))return;if(!needFix())return;window.__mpN=1;
+var a=document.querySelector("article.v-card");if(!a)return;var t=a.querySelectorAll(".v-tab");if(t.length<2)return;
+t[1].click();setTimeout(function(){t[0].click();},140);}
+function stn(){var m=M();if(!m)return;
+document.querySelectorAll(".mme-st[data-i]").forEach(function(b){var i=+b.getAttribute("data-i");var src=m["mm107:"+i];if(!src)return;
 var h=b.querySelector(".mme-h");if(!h||h.querySelector("img.mpst"))return;var im=document.createElement("img");im.className="mpst";im.src=src;im.alt="";h.insertBefore(im,h.firstChild);});}
-function load(){if(window.__MPIC||window.__mpL)return;window.__mpL=1;var s=document.createElement("script");s.src="./pics/m107.js?v=1";s.onload=function(){apply();stn();};document.head.appendChild(s);}
+function load(){if(window.__mpL)return;window.__mpL=1;var s=document.createElement("script");s.src="./pics/m107.js?v=1";s.onload=function(){prime();stn();setTimeout(nudge,350);};document.head.appendChild(s);}
 function boot(){if(/surah\/107/.test(location.hash))load();}
-window.addEventListener("hashchange",function(){setTimeout(function(){boot();apply();stn();},300);});
-document.addEventListener("click",function(){setTimeout(function(){apply();stn();},90);},true);
-document.addEventListener("DOMContentLoaded",function(){setTimeout(function(){boot();apply();stn();},700);setTimeout(function(){apply();stn();},1800);});
-setTimeout(function(){boot();apply();stn();},500);
-new MutationObserver(function(){apply();stn();}).observe(document.documentElement,{subtree:true,childList:true});
+window.addEventListener("hashchange",function(){setTimeout(function(){boot();stn();setTimeout(nudge,400);},300);});
+document.addEventListener("click",function(){setTimeout(stn,120);},true);
+document.addEventListener("DOMContentLoaded",function(){setTimeout(function(){boot();stn();},600);setTimeout(function(){stn();nudge();},1800);});
+setTimeout(function(){boot();stn();},400);
+new MutationObserver(function(){stn();}).observe(document.documentElement,{subtree:true,childList:true});
 })();</script></body></html>
