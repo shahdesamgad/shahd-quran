@@ -193,7 +193,7 @@ h1{font-size:23px;line-height:1.5;text-align:center;margin:6px 0 4px;color:#b030
 <script>(function(){function run(){var M=window.__MPIC;if(!M)return;
 document.querySelectorAll(".branch[data-i]").forEach(function(b){var i=+b.getAttribute("data-i")+1;var src=M["mm107:"+i];if(!src)return;
 var h=b.querySelector(".bhead");if(!h||h.querySelector("img.mpst"))return;var im=document.createElement("img");im.className="mpst";im.src=src;im.alt="";h.insertBefore(im,h.firstChild);h.classList.add("has-pic");});}
-function load(){if(window.__MPIC||window.__mpL)return;window.__mpL=1;var s=document.createElement("script");s.src="./pics/m107.js?v=1";s.onload=run;document.head.appendChild(s);}
+function load(){var q=(location.search.match(/[?&]s=(\d+)/)||[])[1]||"";if(q!=="107")return;if(window.__MPIC||window.__mpL)return;window.__mpL=1;var s=document.createElement("script");s.src="./pics/m107.js?v=1";s.onload=run;document.head.appendChild(s);}
 load();document.addEventListener("DOMContentLoaded",function(){setTimeout(run,600);setTimeout(run,1500);});
 document.addEventListener("click",function(){setTimeout(run,150);},true);
 new MutationObserver(run).observe(document.documentElement,{subtree:true,childList:true});})();</script></body>
