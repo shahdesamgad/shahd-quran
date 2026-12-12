@@ -368,7 +368,7 @@ setInterval(boot,1200);
  html main.file-card,html.s56 main.file-card{padding-left:6px!important;padding-right:6px!important}
 }
 </style>
-</head><body><div id="root"><div style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff0f5;font-family:sans-serif;color:#b03a6b"><div style="font-size:28px;font-weight:700">منصة المعلمة شهد عصام جاد</div><div style="margin-top:12px;font-size:18px">جاري التحميل…</div></div></div><div id="tz-attr" dir="rtl" style="position:fixed;left:0;right:0;bottom:0;z-index:5;background:rgba(255,255,255,.85);text-align:center;font-size:11px;color:#7a5f7a;padding:3px 10px">النص القرآني: quran-simple من مشروع <a href="https://tanzil.net" style="color:#a3125f">Tanzil (tanzil.net)</a> برخصة CC BY 3.0 — <a href="./QURAN-TEXT-LICENSE.txt" style="color:#a3125f">إشعار حقوق النسخ</a><span id="shq-build" style="margin-inline-start:10px">نسخة 2715</span></div><style id="shq-route-fix">html:not(.shq-surah) #fullsurah{display:none!important}</style>
+</head><body><div id="root"><div style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff0f5;font-family:sans-serif;color:#b03a6b"><div style="font-size:28px;font-weight:700">منصة المعلمة شهد عصام جاد</div><div style="margin-top:12px;font-size:18px">جاري التحميل…</div></div></div><div id="tz-attr" dir="rtl" style="position:fixed;left:0;right:0;bottom:0;z-index:5;background:rgba(255,255,255,.85);text-align:center;font-size:11px;color:#7a5f7a;padding:3px 10px">النص القرآني: quran-simple من مشروع <a href="https://tanzil.net" style="color:#a3125f">Tanzil (tanzil.net)</a> برخصة CC BY 3.0 — <a href="./QURAN-TEXT-LICENSE.txt" style="color:#a3125f">إشعار حقوق النسخ</a><span id="shq-build" style="margin-inline-start:10px">نسخة 2716</span></div><style id="shq-route-fix">html:not(.shq-surah) #fullsurah{display:none!important}</style>
 <script>(function(){
  function isSurah(){return /#\/surah\/\d+/.test(location.hash||"");}
  function apply(){document.documentElement.classList.toggle("shq-surah",isSurah());}
@@ -490,4 +490,30 @@ document.addEventListener("click",function(){setTimeout(stn,120);},true);
 document.addEventListener("DOMContentLoaded",function(){setTimeout(function(){boot();stn();},600);setTimeout(function(){stn();nudge();},1800);});
 setTimeout(function(){boot();stn();},400);
 new MutationObserver(function(){stn();}).observe(document.documentElement,{subtree:true,childList:true});
-})();</script></body></html>
+})();</script><script id="shq-vcheck">
+(function(){
+  var BUILD="2716", K="shq_vchk", done=false;
+  function go(remote){
+    if(done||remote===BUILD||!/^[0-9]+$/.test(remote))return;
+    try{ if(sessionStorage.getItem(K)===remote)return; sessionStorage.setItem(K,remote); }catch(e){ return; }
+    done=true;
+    location.replace(location.pathname+"?v="+remote+location.hash);
+  }
+  function run(){
+    try{
+      var m=/[?&]v=([0-9]+)/.exec(location.search);
+      if(m&&m[1]===BUILD)return;
+      if(!window.fetch||!window.Promise)return;
+      var ctl=("AbortController" in window)?new AbortController():null;
+      var t=setTimeout(function(){ if(ctl){try{ctl.abort();}catch(e){}} },3000);
+      fetch("./build.txt?cb="+Date.now(),{cache:"no-store",signal:ctl?ctl.signal:undefined})
+        .then(function(r){ if(!r.ok)throw 0; return r.text(); })
+        .then(function(x){ clearTimeout(t); go(String(x).replace(/[^0-9]/g,"")); })
+        .catch(function(){ clearTimeout(t); });
+    }catch(e){}
+  }
+  if(document.readyState==="complete"){ setTimeout(run,0); }
+  else { window.addEventListener("load", function(){ setTimeout(run,0); }); }
+})();
+</script>
+</body></html>
